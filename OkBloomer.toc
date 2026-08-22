@@ -1,0 +1,15 @@
+## Interface: 120100
+## Title: OkBloomer
+## Notes: Secret-aura-safe Lifebloom expiry and pandemic alerts for Restoration Druids
+## Author: Jinxit
+## Version: 1.0.0
+## SavedVariables: OkBloomerDB
+## IconTexture: 134206
+
+embeds.xml
+Constants.lua
+Core.lua
+CDMTracker.lua
+Alert.lua
+Settings.lua
+Dev.lua
