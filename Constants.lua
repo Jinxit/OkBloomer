@@ -7,8 +7,6 @@ addonTable.C = C
 -- Spell / spec identity
 ------------------------------------------------------------
 C.LIFEBLOOM_SPELL_ID   = 33763
-C.SYMBIOTIC_TALENT_ID  = 474750  -- IsPlayerSpell check (talent slotted)
-C.SYMBIOTIC_BUFF_ID    = 474754  -- the buff applied to caster + target
 C.RESTO_SPEC_ID        = 105
 C.DRUID_CLASS_ID       = 11
 
@@ -57,7 +55,6 @@ C.HEALER_SPECS = {
 --   alert     ← BloomerDB
 --   tracker   ← LifebloomTrackerDB
 --   macro     ← SimpleDurabilityLifebloomDB
---   symbiotic ← SimpleDurabilitySymbioticDB
 ------------------------------------------------------------
 C.DEFAULTS = {
     version = 1,
@@ -107,13 +104,6 @@ C.DEFAULTS = {
         enabled       = true,
         macroName     = "Lifebloom",
         bossFavorites = {},       -- [journalEncounterID] = { "Name-Realm", ... }
-    },
-
-    symbiotic = {
-        enabled   = true,
-        x         = 0,
-        y         = -150,
-        iconScale = 1.0,
     },
 
     migrated = {},                -- flags recording which old DBs were imported

@@ -26,4 +26,3 @@ Open configuration through **Options > AddOns > OkBloomer** or `/okb options`.
 - `/okb status` reports the active spec, instance, and combat gate.
 - `/okb cdm` reports whether the Lifebloom Cooldown Manager entry was found.
 - `/okb test dropped`, `/okb test pandemic`, and `/okb test off` preview alerts.
-

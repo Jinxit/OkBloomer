@@ -5,8 +5,8 @@ addons into one that survives the 12.1 secret-aura restrictions:
 
 - **Bloomer** — big-text "no bloom" / "bloom" expiry alert + sound/TTS.
 - **LifebloomTracker** — icon / stacks / duration bar / timer / target tracker frame.
-- **SimpleDurability**'s three Lifebloom modules — the auto-target macro builder
-  (per-boss favorites), the Symbiotic Relationship warning icon, and their options.
+- **SimpleDurability**'s Lifebloom modules — the auto-target macro builder
+  (per-boss favorites) and its options.
 
 ## Why the old addons broke (and the design that replaces them)
 
@@ -95,8 +95,7 @@ target-name/role parts of `UnitRoster.lua`/`AuraDisplays.lua`.
   own frame (shown whenever our own non-secret combat+instance gate is active) and
   an opaque engine-shown region is layered on top. Bloom up → covered; bloom drops
   → engine hides the cover → text revealed. Pixel-exact, dispels/deaths included,
-  zero prediction. Symbiotic uses the same trick with **zero Lua aura reads**, so
-  it works out of combat in M+ (auras secret all run) and can't break on combat entry.
+  zero prediction.
 - **Gate** — everything Lifebloom activates only when: Resto spec (105) **and**
   `IsInInstance()` is `party`/`raid` **and** in combat. The gate toggles our own
   frames' visibility (never secret); containers/sounds are (re)built out of combat.
@@ -156,12 +155,12 @@ and `.../CDM_Enhance/ArcUI_CDMAuraAlerts.lua` — shipping 12.1 addon, same engi
 | `Dev.lua` | CDM hook logger (`/okb dev on` → prints each transition) |
 | `.github/workflows/release.yml` | Packages a versioned WoWUp release on every `main` push |
 
-Still to build: `Migration.lua` (import old SavedVariables), `Symbiotic.lua`,
-`MacroManager.lua` + `BossFavorites.lua`.
+Still to build: `Migration.lua` (import old SavedVariables), `MacroManager.lua` +
+`BossFavorites.lua`.
 
 ## SavedVariables
 
-Single `OkBloomerDB = { version, alert = {…}, tracker = {…}, macro = {…}, symbiotic = {…}, migrated = {…} }`.
+Single `OkBloomerDB = { version, alert = {…}, tracker = {…}, macro = {…}, migrated = {…} }`.
 `Migration.lua` deep-copies known keys from the old globals (`BloomerDB`,
-`LifebloomTrackerDB`, `SimpleDurabilityLifebloomDB`, `SimpleDurabilitySymbioticDB`)
+`LifebloomTrackerDB`, `SimpleDurabilityLifebloomDB`)
 on first load and never writes back to them.

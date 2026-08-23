@@ -1,6 +1,6 @@
 ## Interface: 120100
 ## Title: OkBloomer
-## Notes: Secret-aura-safe Lifebloom expiry and pandemic alerts for Restoration Druids
+## Notes: Secret-aura-safe Lifebloom alerts for Restoration Druids
 ## Author: Jinxit
 ## Version: 1.0.0
 ## SavedVariables: OkBloomerDB
