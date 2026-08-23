@@ -5,6 +5,7 @@ local LSM = addonTable.LSM
 
 local db
 local categoryID
+local category
 local controls = {}
 local sliderSerial = 0
 
@@ -392,6 +393,7 @@ addonTable.Settings = {
     Open = function()
         if categoryID then Settings.OpenToCategory(categoryID) end
     end,
+    GetCategory = function() return category end,
 }
 
 addonTable.RegisterSlash("options", addonTable.Settings.Open, "open configuration")
@@ -401,7 +403,7 @@ addonTable.RegisterEvent("ADDON_LOADED", function(_, loaded)
     if loaded ~= addonName then return end
     db = addonTable.db.alert
     local panel = BuildPanel()
-    local category = Settings.RegisterCanvasLayoutCategory(panel, "OkBloomer")
+    category = Settings.RegisterCanvasLayoutCategory(panel, "OkBloomer")
     Settings.RegisterAddOnCategory(category)
     categoryID = category:GetID()
 end)

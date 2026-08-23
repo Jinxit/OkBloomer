@@ -151,16 +151,20 @@ and `.../CDM_Enhance/ArcUI_CDMAuraAlerts.lua` — shipping 12.1 addon, same engi
 | `Core.lua` | DB init, spec/combat/instance gates, shared event dispatch, `/okb` router, AuraContainer loader |
 | `CDMTracker.lua` | Finds the CDM Lifebloom frame, hooks the 4 native methods, exposes applied/dropped/pandemicEnter/pandemicLeave callbacks + IsBloomUp/IsPandemic |
 | `Alert.lua` | Center "no bloom"/"bloom" text + per-event sound/TTS, driven by CDMTracker under the gate; `/okb test` |
+| `Migration.lua` | One-time import of the old `SimpleDurabilityLifebloomDB` macro settings and boss favorites |
+| `MacroManager.lua` | Maintains the Lifebloom macro, detects the active raid boss, and selects dungeon tanks or ordered boss favorites |
 | `Settings.lua` | Blizzard Settings panel with a live SharedMedia font picker, per-message text/size/color, sound/TTS selection, previews, and dropped-audio repeat delay |
+| `BossFavorites.lua` | Separate Blizzard Settings subpage for the macro and per-boss favorites; `/okb macro` |
 | `Dev.lua` | CDM hook logger (`/okb dev on` → prints each transition) |
 | `.github/workflows/release.yml` | Packages a versioned WoWUp release on every `main` push |
 
-Still to build: `Migration.lua` (import old SavedVariables), `MacroManager.lua` +
-`BossFavorites.lua`.
+Raid macro behavior: the active boss's connected favorites are used in configured
+order, followed by self. With no active boss, an empty list, or no configured
+favorite in the group, the macro self-casts. Dungeons still target the tank and
+fall back to self.
 
 ## SavedVariables
 
 Single `OkBloomerDB = { version, alert = {…}, tracker = {…}, macro = {…}, migrated = {…} }`.
-`Migration.lua` deep-copies known keys from the old globals (`BloomerDB`,
-`LifebloomTrackerDB`, `SimpleDurabilityLifebloomDB`)
-on first load and never writes back to them.
+`Migration.lua` deep-copies the macro name, enabled state, and boss favorites
+from `SimpleDurabilityLifebloomDB` once and never writes back to it.
