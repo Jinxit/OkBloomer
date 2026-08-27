@@ -738,12 +738,15 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
 
     elseif event == "PLAYER_TARGET_CHANGED" then
         -- Pre-pull boss detection: targeting a known boss NPC in a raid
-        -- activates its favorites list. Targeting trash/players changes nothing.
+        -- activates its favorites list. Unit names are secret in restricted
+        -- combat, where ENCOUNTER_START provides the boss identity instead.
         if bossNameLookup and UnitExists("target") and not UnitIsPlayer("target") then
             local name = UnitName("target")
-            local journalID = name and bossNameLookup[name:lower()]
-            if journalID then
-                SetActiveBoss(journalID)
+            if name and not (issecretvalue and issecretvalue(name)) then
+                local journalID = bossNameLookup[name:lower()]
+                if journalID then
+                    SetActiveBoss(journalID)
+                end
             end
         end
 

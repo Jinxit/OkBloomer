@@ -61,8 +61,10 @@ local function MakeDropdown(parent, width, getText, buildMenu)
     local dropdown = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
     dropdown:SetWidth(width)
     dropdown:SetDefaultText("Select")
-    dropdown:SetupMenu(function(_, rootDescription)
-        buildMenu(rootDescription)
+    -- SetupMenu generates immediately, before MakeDropdown returns to its caller.
+    -- Pass the callback's owner so builders never depend on an unassigned local.
+    dropdown:SetupMenu(function(owner, rootDescription)
+        buildMenu(rootDescription, owner)
     end)
     dropdown.RefreshText = function(self)
         self:OverrideText(getText() or "Select")
@@ -107,9 +109,9 @@ local function BuildFontDropdown(parent)
     local dropdown
     dropdown = MakeDropdown(parent, 230,
         function() return db.font or "Friz Quadrata TT" end,
-        function(root)
+        function(root, owner)
             root:SetScrollMode(300)
-            dropdown.fontPool = dropdown.fontPool or {}
+            owner.fontPool = owner.fontPool or {}
             for index, entry in ipairs(FontEntries()) do
                 local fontIndex = index
                 local fontName = entry.name
@@ -118,14 +120,14 @@ local function BuildFontDropdown(parent)
                     function() return db.font == fontName end,
                     function()
                         db.font = fontName
-                        dropdown:RefreshText()
+                        owner:RefreshText()
                         ApplyVisuals()
                     end)
                 description:AddInitializer(function(button)
-                    local preview = dropdown.fontPool[fontIndex]
+                    local preview = owner.fontPool[fontIndex]
                     if not preview then
-                        preview = dropdown:CreateFontString(nil, "OVERLAY")
-                        dropdown.fontPool[fontIndex] = preview
+                        preview = owner:CreateFontString(nil, "OVERLAY")
+                        owner.fontPool[fontIndex] = preview
                     end
                     button.fontString:Hide()
                     preview:SetParent(button)
