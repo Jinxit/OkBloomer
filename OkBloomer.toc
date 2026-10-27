@@ -1,4 +1,4 @@
-## Interface: 120100
+## Interface: 120100, 120105, 120107
 ## Title: OkBloomer
 ## Notes: Secret-aura-safe Lifebloom alerts and auto-target macro for Restoration Druids
 ## Author: Jinxit

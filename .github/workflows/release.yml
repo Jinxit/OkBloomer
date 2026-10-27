@@ -13,6 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test addon
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lua5.1
+          luac5.1 -p Constants.lua Core.lua CDMTracker.lua Alert.lua Dev.lua tests/cdm_tracker.lua
+          lua5.1 tests/cdm_tracker.lua
+
       - name: Compose release version
         id: version
         shell: bash
@@ -27,7 +34,7 @@ jobs:
         run: |
           mkdir -p /tmp/release/OkBloomer
           rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' \
-            --exclude='CLAUDE.md' --exclude='README.md' . /tmp/release/OkBloomer/
+            --exclude='CLAUDE.md' --exclude='README.md' --exclude='tests' . /tmp/release/OkBloomer/
           sed -i "s|^## Version:.*|## Version: ${{ steps.version.outputs.full }}|" /tmp/release/OkBloomer/OkBloomer.toc
           cd /tmp/release
           zip -r "/tmp/OkBloomer-${{ steps.version.outputs.full }}.zip" OkBloomer/

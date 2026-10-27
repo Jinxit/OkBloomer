@@ -1,7 +1,7 @@
 local addonName, addonTable = ...
 
 local C = addonTable.C
-local LIFEBLOOM = C.LIFEBLOOM_SPELL_ID
+local LIFEBLOOM_SPELL_IDS = C.LIFEBLOOM_CDM_SPELL_IDS
 
 local VIEWER_NAMES = {
     "BuffIconCooldownViewer",
@@ -53,30 +53,21 @@ local function GetInfo(cooldownID)
     return ok and info or nil
 end
 
-local function FrameSpellID(frame)
-    local ci = frame.cooldownInfo
-    if type(ci) == "table" then return ci.overrideSpellID or ci.spellID end
-    local id = frame.cooldownID
-    if id then
-        local info = GetInfo(id)
-        if info then return info.overrideSpellID or info.spellID end
-    end
-    return nil
-end
-
 local function InfoIsLifebloom(info)
     if type(info) ~= "table" then return false end
-    if info.overrideSpellID == LIFEBLOOM or info.spellID == LIFEBLOOM then return true end
+    if LIFEBLOOM_SPELL_IDS[info.overrideSpellID] or LIFEBLOOM_SPELL_IDS[info.spellID] then return true end
     if type(info.linkedSpellIDs) == "table" then
         for _, spellID in ipairs(info.linkedSpellIDs) do
-            if spellID == LIFEBLOOM then return true end
+            if LIFEBLOOM_SPELL_IDS[spellID] then return true end
         end
     end
     return false
 end
+-- Keep the dev scan's labels consistent with actual frame discovery.
+CDM.InfoIsLifebloom = InfoIsLifebloom
 
 local function FrameIsLifebloom(frame)
-    if FrameSpellID(frame) == LIFEBLOOM then return true end
+    if InfoIsLifebloom(frame.cooldownInfo) then return true end
     return frame.cooldownID ~= nil and InfoIsLifebloom(GetInfo(frame.cooldownID))
 end
 

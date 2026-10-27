@@ -15,7 +15,6 @@ local _, addonTable = ...
 
 local CDM = addonTable.CDM
 local Alert = addonTable.Alert
-local LIFEBLOOM = addonTable.C.LIFEBLOOM_SPELL_ID
 
 local function Say(msg) print("|cffff8800[okb dev]|r " .. msg) end
 
@@ -76,10 +75,11 @@ local function ScanViewer(viewerName, viewer)
            and C_CooldownViewer and C_CooldownViewer.GetCooldownViewerCooldownInfo then
             local ok, fetched = pcall(C_CooldownViewer.GetCooldownViewerCooldownInfo, cooldownID)
             if ok and type(fetched) == "table" then
+                info = fetched
                 spellID = fetched.overrideSpellID or fetched.spellID
             end
         end
-        return spellID
+        return spellID, info
     end
 
     local function Report(frame, source, knownID)
@@ -87,8 +87,8 @@ local function ScanViewer(viewerName, viewer)
         reported[frame] = true
         found = found + 1
         local cooldownID = frame.cooldownID or knownID
-        local spellID = SpellIDFor(frame, cooldownID)
-        local marker = spellID == LIFEBLOOM and " |cff44ff44LIFEBLOOM|r" or ""
+        local spellID, info = SpellIDFor(frame, cooldownID)
+        local marker = CDM.InfoIsLifebloom(info) and " |cff44ff44LIFEBLOOM|r" or ""
         local parent = SafeCall(frame, "GetParent")
         Say(("  [%s] %s parent=%s cooldownID=%s spellID=%s active=%s cooldown=%s aura=%s/%s pandemic=%s/%s%s")
             :format(source, FrameLabel(frame), FrameLabel(parent), ValueText(cooldownID), ValueText(spellID),
@@ -113,8 +113,8 @@ local function ScanViewer(viewerName, viewer)
         if ok and type(ids) == "table" then
             categoryCount = #ids
             for _, cooldownID in ipairs(ids) do
-                local spellID = SpellIDFor(nil, cooldownID)
-                if spellID == LIFEBLOOM then
+                local _, info = SpellIDFor(nil, cooldownID)
+                if CDM.InfoIsLifebloom(info) then
                     Say("  [category] LIFEBLOOM cooldownID=" .. ValueText(cooldownID))
                     pcall(viewer.GetItemContainerFrame, viewer, cooldownID)
                 end

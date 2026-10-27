@@ -7,6 +7,12 @@ addonTable.C = C
 -- Spell / spec identity
 ------------------------------------------------------------
 C.LIFEBLOOM_SPELL_ID   = 33763
+-- CDM may identify Lifebloom by its tracking aura instead of the cast spell.
+-- The 12.1.7 scan reports 1227806 on the Lifebloom buff-bar entry.
+C.LIFEBLOOM_CDM_SPELL_IDS = {
+    [C.LIFEBLOOM_SPELL_ID] = true,
+    [1227806] = true,
+}
 C.RESTO_SPEC_ID        = 105
 C.DRUID_CLASS_ID       = 11
 

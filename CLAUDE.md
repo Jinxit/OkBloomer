@@ -61,7 +61,8 @@ State queries (secrecy-safe): `frame.Cooldown:IsShown()` and `frame.auraInstance
 (`issecretvalue`→present). Frame discovery: `_G["BuffIconCooldownViewer"]` (+ BuffBar/
 Essential/Utility) → `viewer.itemFramePool:EnumerateActive()` or `viewer:GetCategory()` →
 `C_CooldownViewer.GetCooldownViewerCategorySet` → match
-`GetCooldownViewerCooldownInfo(id).spellID == 33763` → call
+`GetCooldownViewerCooldownInfo(id)` → match cast spell `33763` or CDM tracking aura
+`1227806` in `spellID`, `overrideSpellID`, or `linkedSpellIDs` → call
 `viewer:GetItemContainerFrame(id)` to force acquisition → rescan `itemFramePool`.
 `GetItemContainerFrame` returns a container, not the actual item frame.
 Do not rely on `viewer:GetChildren()`; UI addons such as ArcUI reparent pooled CDM frames.
@@ -126,7 +127,7 @@ Addon-dev test encounter: MOTHERLODE!! (beach right of the entrance).
 | `Enum.UnitAuraSoundTrigger` members | **CONFIRMED** | Added, ApplicationsIncreased, Removed — no pandemic trigger. |
 | Occlusion cover | **REJECTED (UX)** | user will not accept a covering object on screen. |
 | Script handlers on a secret-driven aura frame | **CONFIRMED FORBIDDEN** | `Button:SetShown()` / `Frame:AddSecretAspect(): Cannot be called with secrets due to existing script handlers`. Attaching OnShow/OnHide/HookScript to the AuraContainer button or an AddPandemicRegion frame makes the engine refuse to drive it. **No Lua callback exists for a secret aura's presence/absence.** |
-| CDM Lifebloom discovery | **CONFIRMED** | Lifebloom is a BuffBar item (`cooldownID=9020`, `spellID=33763`). Find it through `BuffBarCooldownViewer.itemFramePool`; `GetItemContainerFrame` returns the viewer/container, not the item. |
+| CDM Lifebloom discovery | **CONFIRMED** | Lifebloom is a BuffBar item (`cooldownID=9020` in the captured scans). The 12.1.7 scan identifies it with tracking aura `1227806`; recognize that and cast spell `33763` rather than hardcoding the cooldown ID. Find it through `BuffBarCooldownViewer.itemFramePool`; `GetItemContainerFrame` returns the viewer/container, not the item. |
 | CDM gain/drop signal | **CONFIRMED** | Native `OnAuraInstanceInfoSet/Cleared` hooks emitted APPLIED and DROPPED with `IsActive()` changing true/false. |
 | CDM pandemic signal | **CONFIRMED** | Native `ShowPandemicStateFrame/HidePandemicStateFrame` hooks emitted PANDEMIC-IN and PANDEMIC-OUT. Track the method signal directly because ArcUI may hide the actual `PandemicIcon`. |
 | Refresh / target swap semantics | **CONFIRMED** | Refreshing in pandemic emits PANDEMIC-OUT. Refreshes and target swaps never emit DROPPED; DROPPED fires only when Lifebloom runs out completely. |
